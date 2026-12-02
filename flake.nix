@@ -57,6 +57,8 @@
     nixosConfigurations.chargeman-ken = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit niriPkgs;};
       modules = [
+        ./laptop/hardware-configuration.nix
+        ./laptop/configuration.nix
         ./configuration.nix
         nixos-hardware.nixosModules.lenovo-thinkpad-x1-10th-gen
         home-manager.nixosModules.home-manager

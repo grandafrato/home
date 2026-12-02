@@ -4,29 +4,12 @@
 {
   pkgs,
   lib,
-  niriPkgs,
   ...
 }: {
-  imports = [
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-  ];
-
   boot.kernelPackages = pkgs.linuxPackages_zen;
-  boot.kernelParams = ["thunderbolt.host_reset=0"];
-  boot.extraModprobeConfig = "options amdgpu vis_vramlimit=256"; # Small BAR for AMD eGPU
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.binfmt.emulatedSystems = ["aarch64-linux"];
-
-  networking = {
-    hostName = "chargeman-ken";
-    networkmanager.enable = true;
-    interfaces.wlp0s20f3.useDHCP = true;
-    firewall.trustedInterfaces = ["virbr0"];
-  };
-
   services.printing.enable = true;
 
   # Set your time zone.
@@ -55,30 +38,6 @@
 
   services.power-profiles-daemon.enable = false;
   services.upower.enable = true;
-  services.thermald.enable = true;
-  services.tlp = {
-    enable = true;
-    settings = {
-      CPU_SCALING_GOVERNOR_ON_AC = "performance";
-      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-
-      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
-
-      CPU_MIN_PERF_ON_AC = 0;
-      CPU_MAX_PERF_ON_AC = 95;
-      CPU_MIN_PERF_ON_BAT = 0;
-      CPU_MAX_PERF_ON_BAT = 20;
-
-      # Optional helps save long term battery health
-      START_CHARGE_THRESH_BAT0 = 40; # 40 and below it starts to charge
-      STOP_CHARGE_THRESH_BAT0 = 80; # 80 and above it stops charging
-    };
-  };
-
-  services.hardware.bolt.enable = true;
-
-  services.logind.settings.Login.HandleLidSwitchDocked = "ignore";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.lachlan = {
@@ -192,8 +151,6 @@
     ];
   };
 
-  hardware.brillo.enable = true;
-
   services.displayManager.ly = {
     enable = true;
     settings = {
@@ -291,45 +248,11 @@
     podman.enable = true;
   };
 
-  services.beesd.filesystems.root = {
-    spec = "UUID=\"bd1f5019-9457-4b95-b8b1-571fcc411d58\"";
-    hashTableSizeMB = 2048;
-    verbosity = "crit";
-    extraOptions = [
-      "--loadavg-target"
-      "5.0"
-    ];
-  };
-
-  specialisation.vm-passthrough.configuration = {
-    boot.initrd.kernelModules = [
-      "vfio_pci"
-      "vfio"
-      "vfio_iommu_type1"
-    ];
-    boot.kernelParams = let
-      gpu_and_component_ids = [
-        "8086:462f"
-        "1002:73df"
-        "1002:ab28"
-      ];
-    in [
-      "intel_iommu=on"
-      "iommu=pt"
-      ("vifio-pci.ids=" + lib.concatStringsSep "," gpu_and_component_ids)
-    ];
-
-    hardware.amdgpu.initrd.enable = false;
-    boot.blacklistedKernelModules = ["amdgpu"];
-  };
-
   # Graphics
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    extraPackages = [pkgs.vpl-gpu-rt];
   };
-  hardware.amdgpu.initrd.enable = lib.mkDefault true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
