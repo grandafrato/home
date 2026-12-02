@@ -18,42 +18,13 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.binfmt.emulatedSystems = ["aarch64-linux"];
 
   networking = {
     hostName = "chargeman-ken";
     networkmanager.enable = true;
     interfaces.wlp0s20f3.useDHCP = true;
     firewall.trustedInterfaces = ["virbr0"];
-  };
-
-  services.yggdrasil = {
-    enable = true;
-    persistentKeys = false;
-
-    settings = {
-      Peers = [
-        "quic://ygg-wa.incognet.io:8885"
-        "quic://mn.us.ygg.triplebit.org:443"
-        "quic://leo.node.3dt.net:9004"
-      ];
-    };
-  };
-
-  services.i2pd = {
-    enable = true;
-    address = "127.0.0.1";
-    proto = {
-      http.enable = true;
-      httpProxy.enable = true;
-      socksProxy.enable = true;
-      sam.enable = true;
-    };
-    enableIPv4 = false;
-    enableIPv6 = false;
-    ssu = false;
-    ntcp2.enable = false;
-    ssu2.enable = false;
-    yggdrasil.enable = true;
   };
 
   services.printing.enable = true;
@@ -107,7 +78,7 @@
 
   services.hardware.bolt.enable = true;
 
-  services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
+  services.logind.settings.Login.HandleLidSwitchDocked = "ignore";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.lachlan = {
@@ -125,7 +96,6 @@
       "gamemode"
       "i2c"
     ];
-    packages = with pkgs; [podman-tui];
     shell = pkgs.nushell;
   };
   users.groups.libvirtd.members = ["lachlan"];
@@ -234,10 +204,7 @@
     };
   };
 
-  programs.niri = {
-    enable = true;
-    package = niriPkgs.niri-unstable;
-  };
+  programs.niri.enable = true;
 
   xdg = {
     sounds.enable = true;
@@ -305,22 +272,6 @@
     steam.enable = true;
     openFirewall = true;
   };
-  # boot.kernelPatches = [
-  #   {
-  #     name = "amdgpu-ignore-ctx-privileges";
-  #     patch = pkgs.fetchpatch {
-  #       name = "cap_sys_nice_begone.patch";
-  #       url = "https://github.com/Frogging-Family/community-patches/raw/master/linux61-tkg/cap_sys_nice_begone.mypatch";
-  #       hash = "sha256-Y3a0+x2xvHsfLax/uwycdJf3xLxvVfkfDVqjkxNaYEo=";
-  #     };
-  #   }
-  # ];
-
-  services.transmission = {
-    enable = true;
-    package = pkgs.transmission_4-qt;
-    openPeerPorts = true;
-  };
 
   # Enable virtual machines
   programs.virt-manager.enable = true;
@@ -376,7 +327,7 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    extraPackages = with pkgs; [vpl-gpu-rt];
+    extraPackages = [pkgs.vpl-gpu-rt];
   };
   hardware.amdgpu.initrd.enable = lib.mkDefault true;
 

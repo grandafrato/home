@@ -28,6 +28,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.lix.follows = "lix";
     };
+    ashell = {
+      url = "github:MalpenZibo/ashell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     niri-nix.url = "git+https://codeberg.org/BANanaD3V/niri-nix";
   };
 
@@ -39,6 +43,7 @@
     nixos-hardware,
     lix-module,
     niri-nix,
+    ashell,
     ...
   }: let
     system = "x86_64-linux";
@@ -47,6 +52,7 @@
       config.allowUnfree = true;
     };
     niriPkgs = niri-nix.packages.${system};
+    ashellPkgs = ashell.packages.${system};
   in {
     nixosConfigurations.chargeman-ken = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit niriPkgs;};
@@ -63,7 +69,7 @@
               niri-nix.homeModules.default
               niri-nix.homeModules.stylix
             ];
-            extraSpecialArgs = {inherit nixvim niriPkgs;};
+            extraSpecialArgs = {inherit nixvim niriPkgs ashellPkgs;};
           };
         }
         stylix.nixosModules.stylix

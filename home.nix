@@ -43,10 +43,6 @@
   programs.firefox = {
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
-    profiles.i2p = {
-      path = "oc6x9v4p.i2p";
-      id = 1;
-    };
     profiles.default = {
       path = "xvud1yza.default";
       search.force = true;
@@ -99,24 +95,9 @@
       };
     };
   };
-  stylix.targets.firefox.profileNames = ["default" "i2p"];
-
-  xdg.desktopEntries = {
-    i2p-browser = {
-      name = "i2p Browser";
-      genericName = "Web Browser";
-      exec = "firefox -p i2p";
-    };
-  };
-
-  programs.thunderbird = {
-    enable = true;
-    profiles.default.isDefault = true;
-  };
+  stylix.targets.firefox.profileNames = ["default"];
 
   programs.helix.enable = true;
-
-  programs.opencode.enable = true;
 
   programs.nushell = {
     enable = true;
@@ -228,7 +209,6 @@
 
   programs.starship = {
     enable = true;
-    enableBashIntegration = true;
     enableNushellIntegration = true;
     settings = {
       character.disabled = true;
@@ -245,6 +225,7 @@
       "compact-bar location=\"zellij:compact-bar\"".tooltip = "F1";
       default_shell = "nu";
       show_startup_tips = false;
+      host_notification_protocol = "off";
     };
   };
 

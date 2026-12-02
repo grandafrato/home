@@ -3,11 +3,11 @@
   pkgs,
   lib,
   niriPkgs,
+  ashellPkgs,
   ...
 }: {
   wayland.windowManager.niri = {
     enable = true;
-    package = niriPkgs.niri-unstable;
 
     settings = {
       spawn-at-startup = [
@@ -95,15 +95,15 @@
 
         "XF86AudioRaiseVolume" = {
           _props.allow-when-locked = true;
-          spawn = ["wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"];
+          spawn = ["ashell" "msg" "volume-up"];
         };
         "XF86AudioLowerVolume" = {
           _props.allow-when-locked = true;
-          spawn = ["wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"];
+          spawn = ["ashell" "msg" "volume-down"];
         };
         "XF86AudioMute" = {
           _props.allow-when-locked = true;
-          spawn = ["wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"];
+          spawn = ["ashell" "msg" "volume-toggle-mute"];
         };
         "XF86AudioMicMute" = {
           _props.allow-when-locked = true;
@@ -215,9 +215,17 @@
 
   programs.ashell = {
     enable = true;
+    package = ashellPkgs.default;
 
     settings = {
       position = "Bottom";
+
+      animations.enabled = true;
+      osd = {
+        enabled = true;
+        timeout = 1500;
+        show_volume_percentage = true;
+      };
 
       modules = {
         left = ["Workspaces" "SystemInfo"];
@@ -240,7 +248,7 @@
       dpi-aware = true;
     };
   };
-  services.fnott.enable = true;
+  services.dunst.enable = true;
 
   programs.swaylock.enable = true;
 }
