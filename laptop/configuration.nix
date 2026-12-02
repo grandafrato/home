@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   boot.kernelParams = ["thunderbolt.host_reset=0"];
   boot.extraModprobeConfig = "options amdgpu vis_vramlimit=256"; # Small BAR for AMD eGPU
 
@@ -50,5 +47,4 @@
   };
 
   hardware.graphics.extraPackages = [pkgs.vpl-gpu-rt];
-
 }

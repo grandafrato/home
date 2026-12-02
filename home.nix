@@ -40,9 +40,9 @@
 
   qt.enable = true;
 
-  programs.firefox = {
+  programs.librewolf = {
     enable = true;
-    configPath = "${config.xdg.configHome}/mozilla/firefox";
+    configPath = "${config.xdg.configHome}/librewolf";
     profiles.default = {
       path = "xvud1yza.default";
       search.force = true;
@@ -95,7 +95,7 @@
       };
     };
   };
-  stylix.targets.firefox.profileNames = ["default"];
+  stylix.targets.librewolf.profileNames = ["default"];
 
   programs.helix.enable = true;
 

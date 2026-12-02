@@ -78,6 +78,32 @@
         lix-module.nixosModules.default
       ];
     };
+
+    nixosConfigurations.kryton = nixpkgs.lib.nixosSystem {
+      specialArgs = {inherit niriPkgs;};
+      modules = [
+        ./desktop/hardware-configuration.nix
+        ./desktop/configuration.nix
+        ./configuration.nix
+        nixos-hardware.nixosModules.common-cpu-amd-pstate
+        nixos-hardware.nixosModules.common-pc-ssd
+        home-manager.nixosModules.home-manager
+        {
+          home-manager = {
+            useUserPackages = true;
+            users."lachlan" = ./home.nix;
+            sharedModules = [
+              stylix.homeModules.stylix
+              niri-nix.homeModules.default
+              niri-nix.homeModules.stylix
+            ];
+            extraSpecialArgs = {inherit nixvim niriPkgs ashellPkgs;};
+          };
+        }
+        stylix.nixosModules.stylix
+        lix-module.nixosModules.default
+      ];
+    };
     formatter.${system} = pkgs.alejandra;
   };
 }

@@ -124,8 +124,8 @@
           spawn = "kitty";
         };
         "Mod+B" = {
-          _props.hotkey-overlay-title = "Open Web Browser: Firefox";
-          spawn = "firefox";
+          _props.hotkey-overlay-title = "Open Web Browser: Librewolf";
+          spawn = "librewolf";
         };
         "Mod+E" = {
           _props.hotkey-overlay-title = "Open File Explorer";
