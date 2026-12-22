@@ -8,6 +8,7 @@
 }: {
   wayland.windowManager.niri = {
     enable = true;
+    package = niriPkgs.niri-unstable;
 
     settings = {
       spawn-at-startup = [
@@ -251,4 +252,21 @@
   services.dunst.enable = true;
 
   programs.swaylock.enable = true;
+  services.swayidle = {
+    enable = true;
+    events = {
+      "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f";
+      "lock" = "lock";
+    };
+    timeouts = [
+      {
+        timeout = 300;
+        command = "${pkgs.swaylock}/bin/swaylock -f";
+      }
+      {
+        timeout = 600;
+        command = "${pkgs.systemd}/bin/systemctl suspend";
+      }
+    ];
+  };
 }

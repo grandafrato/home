@@ -6,7 +6,7 @@
     firewall.trustedInterfaces = ["virbr0"];
   };
 
-    services.openssh.enable = true;
+  services.openssh.enable = true;
 
   hardware.amdgpu.initrd.enable = true;
 

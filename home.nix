@@ -101,6 +101,7 @@
 
   programs.nushell = {
     enable = true;
+    loadSessionVariables = true;
     shellAliases = {
       z = "zellij";
       v = "nvim";
@@ -136,15 +137,6 @@
         };
       };
     };
-    extraConfig = ''
-      $env.config.completions.external.completer = {|spans|
-        carapace $spans.0 nushell ...$spans | from json
-      }
-      $env.PATH = ($env.PATH |
-      split row (char esep) |
-      append /usr/bin/env
-      )
-    '';
   };
 
   programs.carapace = {

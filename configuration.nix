@@ -4,6 +4,7 @@
 {
   pkgs,
   lib,
+  niriPkgs,
   ...
 }: {
   boot.kernelPackages = pkgs.linuxPackages_zen;
@@ -161,7 +162,10 @@
     };
   };
 
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+    package = niriPkgs.niri-unstable;
+  };
 
   xdg = {
     sounds.enable = true;
