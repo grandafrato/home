@@ -10,7 +10,13 @@
 
   hardware.amdgpu.initrd.enable = true;
 
-  zramSwap.enable = true;
+  boot.zswap = {
+    enable = true;
+    maxPoolPercent = 50;
+    shrinkerEnabled = true;
+    compressor = "zstd";
+    acceptThresholdPercent = 90;
+  };
   systemd.oomd.enable = true;
 
   services.hardware.openrgb = {
