@@ -72,6 +72,8 @@
     ];
   };
 
+  security.soteria.enable = true;
+
   nixpkgs = {
     # Allow unfree packages
     config.allowUnfree = true;

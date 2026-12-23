@@ -9,11 +9,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797500282,
-        "narHash": "sha256-DloeTkSRhR1PyEQz49pTF8kg3nhlCdH6ci0zTCRgWkc=",
+        "lastModified": 1797970776,
+        "narHash": "sha256-wfYMU/jD48Nk488duvEu0fJbfPDMa7ERn2ReUJT9OPY=",
         "owner": "MalpenZibo",
         "repo": "ashell",
-        "rev": "ddefdc8c75252093f4bde937309dd4cf76d1b1c3",
+        "rev": "33a3d6f89203ac11851f75e59194fed11973d92e",
         "type": "github"
       },
       "original": {
@@ -234,11 +234,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797895189,
-        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "type": "github"
       },
       "original": {
@@ -260,11 +260,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1797794639,
-        "narHash": "sha256-xpL/EhbPXUVId07hoQZM4U5rm+KIUuvJR5uWbhY7kNg=",
-        "rev": "12518ac9d2cb4921435e8806918aa127edec9e90",
+        "lastModified": 1797979649,
+        "narHash": "sha256-748KwviTnpmxWaHrEs+N9W6OW8Bt8cCz9Ft6r8/xxPw=",
+        "rev": "0553241dccd27617a80c7f0a963703c83d17fe2f",
         "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/12518ac9d2cb4921435e8806918aa127edec9e90.tar.gz?rev=12518ac9d2cb4921435e8806918aa127edec9e90"
+        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/0553241dccd27617a80c7f0a963703c83d17fe2f.tar.gz?rev=0553241dccd27617a80c7f0a963703c83d17fe2f"
       },
       "original": {
         "type": "tarball",
@@ -356,11 +356,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797885235,
-        "narHash": "sha256-cTXYf3vrET1tdazd6alHm7/BD+uv3P1EQyZPnpH+RC4=",
+        "lastModified": 1797933450,
+        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "a0cca0b566343d6e5c76ad8c1a1b1e768b72b5cb",
+        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
         "type": "github"
       },
       "original": {
